@@ -1,34 +1,30 @@
-Portfolio Data Engineering : Pipeline Azure End-to-End
+# End-to-End ELT Pipeline on Azure (Data Factory · Azure SQL · Power BI)
 
-Auteur : Bilal Azemmat
-Date : 30 Janvier 2026
+**Author:** Bilal Azemmat · January 2026
 
 ---
 
-Pourquoi ce projet ?
+## Why this project?
 
-J'ai réalisé ce projet pour mettre en pratique une chaîne de traitement complète (ELT) sur Microsoft Azure.
-Mon but était de partir de fichiers bruts et d'arriver à un tableau de bord exploitable, en automatisant tout le processus.
+I built this project to practise a complete ELT chain on Microsoft Azure.
+The goal was to start from raw files and end with a usable dashboard, with the whole process automated.
 
+## Tech stack
 
-Ma Stack Technique:
+* **Azure Data Factory:** orchestration and data copy
+* **Azure SQL Database:** structured storage
+* **Mapping Data Flow:** data cleansing (duplicates and NULL values)
+* **Power BI:** final visualisation
 
-* Azure Data Factory : Pour l'orchestration et la copie des données.
-* Azure SQL Database : Pour le stockage structuré.
-* Power BI : Pour la visualisation finale.
-* Data Flow : Pour le nettoyage (gestion des doublons et des NULLs).
+## What I implemented
 
+1. **Automation:** the pipeline runs automatically every morning at 08:00.
+2. **Data quality:** customers without a city get the default value "Inconnue" (unknown), and duplicates are removed.
+3. **Monitoring:** I receive an alert if the pipeline fails.
+4. **Advanced SQL:** a stored procedure using `MERGE` handles the upsert (update if the row exists, insert if it is new) and keeps the data unique. See [`proc_stockee_upsert.sql`](proc_stockee_upsert.sql).
 
-Ce que j'ai implémenté:
+## Result
 
-1.  Automation : Le pipeline se déclenche seul tous les matins à 08h00.
-2.  Qualité des données : J'ai créé une logique pour gérer les clients sans ville (remplacement par "Inconnue") et supprimer les doublons.
-3.  Monitoring : Si le pipeline échoue, je reçois une alerte.
-4.  Gestion Avancée (SQL) : Mise en place d'une procédure stockée ("MERGE") pour gérer l'Upsert (mise à jour si existant, insertion si nouveau) et garantir l'unicité des données.
+My Power BI dashboard connected to the SQL database:
 
-
-Résultat visuel:
-
-Capture de mon dashboard Power BI connecté à la base SQL :
-
-![Dashboard Power BI](Publication%20Power%20BI.png)
+![Power BI dashboard](Publication%20Power%20BI.png)
